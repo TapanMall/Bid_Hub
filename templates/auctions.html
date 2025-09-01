@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upcoming Auctions - BIDHUB.COM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="{{ url_for('static', filename='css/about.css') }}" rel="stylesheet" />
+  <style>
+    .property-card {
+      margin-bottom: 20px;
+    }
+    .property-image {
+      height: 200px;
+      object-fit: cover;
+    }
+    .upload-form {
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  {% include '_header.html' %}
+  <div class="container mt-4">
+    <h2>All Upcoming Auctions</h2>
+
+    {% if current_user.is_authenticated and current_user.username == 'admin' %}
+    <div class="upload-form">
+      <h4>Upload New Property</h4>
+      <form action="{{ url_for('upload_property') }}" method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input type="text" class="form-control" id="title" name="title" required />
+        </div>
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="location" class="form-label">Address / Location</label>
+          <input type="text" class="form-control" id="location" name="location" required />
+        </div>
+        <div class="mb-3">
+          <label for="base_price" class="form-label">Base Price</label>
+          <input type="number" step="0.01" class="form-control" id="base_price" name="base_price" required />
+        </div>
+        <div class="mb-3">
+          <label for="auction_date" class="form-label">Auction Date</label>
+          <input type="date" class="form-control" id="auction_date" name="auction_date" required />
+        </div>
+        <div class="mb-3">
+          <label for="images" class="form-label">Upload Images</label>
+          <input type="file" class="form-control" id="images" name="images" multiple accept="image/*" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Upload Property</button>
+      </form>
+    </div>
+    {% endif %}
+
+    <div class="row">
+      {% for property in properties %}
+      <div class="col-md-4 property-card">
+        <div class="card">
+          {% if property.images %}
+          {% set images = property.images %}
+          <img src="{{ url_for('static', filename='image/PROPERTY/' + images[0]) }}" class="card-img-top property-image" alt="Property Image" />
+          {% else %}
+          <img src="{{ url_for('static', filename='image/PROPERTY/1a.png') }}" class="card-img-top property-image" alt="Property Image" />
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ property.title }}</h5>
+            <p class="card-text">{{ property.location }}<br>Base Price: ₹{{ property.base_price }}</p>
+            <a href="{{ url_for('property_detail', property_id=property.id) }}" class="btn btn-primary">Details</a>
+            {% if property.bidding_active and current_user.is_authenticated and property.user_has_approved_bid %}
+            <a href="{{ url_for('auction.bidding_room', property_id=property.id) }}" class="btn btn-success ms-2">Bid Now</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% else %}
+      <p>No upcoming auctions found.</p>
+      {% endfor %}
+      {% include '_footer.html' %}
+    </div>
+  </div>
+</body>
+</html>

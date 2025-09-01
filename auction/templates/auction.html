@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Property Auction - BIDHUB.COM</title>
+  <link rel="stylesheet" href="{{ url_for('auction.static', filename='auction.css') }}" />
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js" integrity="sha384-Xx6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6Xq6" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="auction-container">
+    <h2>Property Auction</h2>
+    <div class="property-info">
+      <img src="{{ url_for('static', filename='image/PROPERTY/1a.png') }}" alt="Property Image" />
+      <h3>Beautiful Property</h3>
+    </div>
+    <div class="auction-info">
+      <p>Time Remaining: <span id="countdown">{{ remaining_time|int }}</span> seconds</p>
+      <p>Current Highest Bid: ₹<span id="highest-bid">{{ current_highest_bid }}</span></p>
+      <p>Highest Bidder: <span id="highest-bidder">{{ highest_bidder }}</span></p>
+    </div>
+    {% if is_approved %}
+    <div class="bid-form">
+      <input type="number" id="bid-amount" placeholder="Enter your bid" min="{{ current_highest_bid + 50000 }}" />
+      <button id="place-bid-btn">Place Bid</button>
+      <p id="bid-message"></p>
+    </div>
+    {% else %}
+    <p>You are not approved to place bids.</p>
+    {% endif %}
+  </div>
+
+  <script src="{{ url_for('auction.static', filename='auction.js') }}"></script>
+</body>
+</html>

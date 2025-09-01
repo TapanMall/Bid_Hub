@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bidding - {{ property.title }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <style>
+    .bid-history {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4">
+    <h2>Bidding for: {{ property.title }}</h2>
+    <p><strong>Current Highest Bid:</strong> ₹<span id="highest-bid">{{ highest_bid }}</span></p>
+    <p><strong>Time Remaining:</strong> <span id="countdown">15:00</span></p>
+
+    {% if current_user.is_authenticated and current_user.is_approved %}
+    <form id="bid-form">
+      <div class="mb-3">
+        <label for="bid-amount" class="form-label">Your Bid Amount (₹)</label>
+        <input type="number" class="form-control" id="bid-amount" name="bid_amount" min="{{ highest_bid + 1 }}" required />
+      </div>
+      <button type="submit" class="btn btn-primary" id="bid-button">Place Bid</button>
+    </form>
+    {% else %}
+    <p>You must be logged in and approved to place bids.</p>
+    {% endif %}
+
+    <h4>Bid History</h4>
+    <div class="bid-history list-group" id="bid-history">
+      {% for bid in bid_history %}
+      <div class="list-group-item">
+        <strong>{{ bid.username }}</strong> bid ₹{{ bid.amount }} at {{ bid.bid_time }}
+      </div>
+      {% endfor %}
+    </div>
+
+    <div id="bidding-closed" class="alert alert-info" style="display:none;">
+      Bidding has ended. Winner: <span id="winner-name"></span> with ₹<span id="winning-bid"></span>.
+    </div>
+  </div>
+
+  <script>
+    const socket = io();
+    const propertyId = {{ property.id }};
+    const countdownElement = document.getElementById('countdown');
+    const highestBidElement = document.getElementById('highest-bid');
+    const bidForm = document.getElementById('bid-form');
+    const bidAmountInput = document.getElementById('bid-amount');
+    const bidButton = document.getElementById('bid-button');
+    const bidHistoryElement = document.getElementById('bid-history');
+    const biddingClosedElement = document.getElementById('bidding-closed');
+    const winnerNameElement = document.getElementById('winner-name');
+    const winningBidElement = document.getElementById('winning-bid');
+
+    let timeLeft = 15 * 60; // 15 minutes in seconds
+    let biddingActive = true;
+
+    function updateCountdown() {
+      if (timeLeft <= 0) {
+        biddingActive = false;
+        countdownElement.textContent = "00:00";
+        bidButton.disabled = true;
+        bidAmountInput.disabled = true;
+        biddingClosedElement.style.display = 'block';
+        socket.emit('end_bidding', { property_id: propertyId });
+        return;
+      }
+      let minutes = Math.floor(timeLeft / 60);
+      let seconds = timeLeft % 60;
+      countdownElement.textContent = minutes.toString().padStart(2, '0') + ":" + seconds.toString().padStart(2, '0');
+      timeLeft--;
+    }
+
+    setInterval(updateCountdown, 1000);
+
+    socket.on('connect', () => {
+      socket.emit('join_room', { property_id: propertyId });
+    });
+
+    socket.on('new_highest_bid', (data) => {
+      highestBidElement.textContent = data.amount;
+      bidAmountInput.min = data.amount + 1;
+      const bidItem = document.createElement('div');
+      bidItem.className = 'list-group-item';
+      bidItem.textContent = data.username + " bid ₹" + data.amount + " at " + data.bid_time;
+      bidHistoryElement.prepend(bidItem);
+    });
+
+    socket.on('bidding_ended', (data) => {
+      biddingActive = false;
+      bidButton.disabled = true;
+      bidAmountInput.disabled = true;
+      biddingClosedElement.style.display = 'block';
+      winnerNameElement.textContent = data.winner;
+      winningBidElement.textContent = data.amount;
+    });
+
+    if (bidForm) {
+      bidForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!biddingActive) {
+          alert('Bidding has ended.');
+          return;
+        }
+        const bidAmount = parseFloat(bidAmountInput.value);
+        if (bidAmount <= parseFloat(highestBidElement.textContent)) {
+          alert('Bid must be higher than current highest bid.');
+          return;
+        }
+        socket.emit('place_bid', { property_id: propertyId, amount: bidAmount });
+        bidAmountInput.value = '';
+      });
+    }
+  </script>
+</body>
+</html>

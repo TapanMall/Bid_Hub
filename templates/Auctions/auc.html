@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auction & Bidding Process</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; margin: 0; padding: 0; background: #fff; }
+    header {
+      padding: 40px 20px 20px;
+      background: #fff;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+    .hero-image {
+      width: 100%;
+      display: block;
+    }
+    .section { padding: 40px 20px; max-width: 1000px; margin: auto; }
+    h2 { margin-top: 40px; font-size: 2em; border-bottom: 2px solid goldenrod; display: inline-block; }
+    p, ul { margin-bottom: 20px; }
+    ul li { margin-bottom: 10px; }
+    .highlight { font-weight: bold; color: #333; }
+    video { width: 100%; max-width: 720px; display: block; margin: 20px auto; }
+    .slideshow {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 20px 0;
+    }
+    .slideshow img {
+      height: 300px;
+      border-radius: 10px;
+    }
+    .extra-section {
+      background: #f9f9f9;
+      padding: 40px 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  {% include '_header.html' %}
+  <header>
+    <h1>The Auction & Bidding Process</h1>
+  </header>
+  <img src="{{ url_for('static', filename='image/auctions/imm.jpg') }}" alt="Luxury Property" class="hero-image">
+
+  <div class="section">
+    <h2>60 Days, From Start to Finish</h2>
+    <p>Concierge Auctions is the largest luxury real estate auction house in the world. Only the top 5% of properties submitted are accepted. Buyers can name their price on stunning properties across the globe.</p>
+
+    <h2>Auction Process</h2>
+    <ul>
+      <li>Live and online auctions are available</li>
+      <li>Auctions are open for bids for 2 weeks</li>
+      <li>Market Reserve is based on the highest starting bid</li>
+      <li>New bidders can sign up until 24 hours before the close</li>
+    </ul>
+
+    <h2>Bidding Process</h2>
+    <p>The highest starting bid forms the <span class="highlight">Market Reserve</span> — the lowest price at which the property will sell.</p>
+
+    <h2>Starting Bid Incentive</h2>
+    <p>Concierge Auctions offers an incentive covering 50% of the Buyer Premium based on the starting bid amount by the winning bidder.</p>
+
+    <h2>Fees (Buyer's Premium)</h2>
+    <p>12%–15% of the winning bid is paid by the buyer. A 12% deposit is placed into escrow and the deal closes within ~30 days after the auction ends.</p>
+
+    <h2>Bidding Assistants</h2>
+    <ul>
+      <li>Time extension requests</li>
+      <li>Bid increment alternatives</li>
+      <li>FAQs and process explanations</li>
+    </ul>
+
+    <h2>Bid Types & Terms</h2>
+    <ul>
+      <li><span class="highlight">Soft Gavel:</span> Adds time to allow next bids when a bid is placed.</li>
+      <li><span class="highlight">Chip:</span> A smaller bid than the current ask.</li>
+      <li><span class="highlight">Market Reserve:</span> Minimum price threshold.</li>
+      <li><span class="highlight">Power Bid:</span> Bid above the ask to show seriousness.</li>
+      <li><span class="highlight">Max Bid:</span> Highest bid allowed from bidder or proxy.</li>
+      <li><span class="highlight">Proxy Bid:</span> An appointed person bids on behalf of the buyer.</li>
+    </ul>
+
+    <h2>Explore Our Previous Listings</h2>
+    <div class="slideshow">
+      <img src="{{ url_for('static', filename='image/auctions/1.jpg') }}" alt="Property 1">
+      <img src="{{ url_for('static', filename='image/auctions/2.jpg') }}" alt="Property 2">
+      <img src="{{ url_for('static', filename='image/auctions/3.jpg') }}" alt="Property 3">
+      <img src="{{ url_for('static', filename='image/auctions/4.jpg') }}" alt="Property 4">
+    </div>
+  </div>
+
+  <div class="extra-section">
+    <h2>Why Choose Concierge Auctions?</h2>
+    <p>We ensure exclusivity, speed, and results. Our trusted process brings together high-net-worth buyers and exceptional properties.</p>
+    <p>From expert marketing to seamless closings, our platform empowers buyers and sellers with unmatched access and transparency.</p>
+  </div>
+
+</body>
+</html>

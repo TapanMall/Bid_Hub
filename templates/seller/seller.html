@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bidhub - Sell Your Luxury Property</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      color: #222;
+      background-color: #fff;
+      line-height: 1.6;
+    }
+    .section {
+      padding: 60px 40px;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      background: #f7f7f7;
+    }
+    .hero-text {
+      flex: 1 1 400px;
+      padding: 20px;
+    }
+    .hero-text h1 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+    }
+    .hero-text p {
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+    .hero-text a {
+      display: inline-block;
+      color: #c29d42;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .hero-img {
+      flex: 1 1 400px;
+      min-width: 300px;
+    }
+    .hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .center-text {
+      text-align: center;
+      margin: 40px auto;
+      max-width: 700px;
+    }
+    .center-text h2 {
+      font-size: 2rem;
+      font-style: italic;
+    }
+    .three-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      background-image: url('https://source.unsplash.com/1200x600/?luxury-house,property');
+      background-size: cover;
+      background-position: center;
+      padding: 80px 20px;
+    }
+    .box {
+      background: white;
+      margin: 15px;
+      padding: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 280px;
+    }
+    .box h3 {
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+    .auction-process {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background-color: #f3f3f3;
+      padding: 60px 20px;
+    }
+    .auction-text, .auction-img {
+      flex: 1 1 450px;
+      padding: 20px;
+    }
+    .faq {
+      background-color: #fdfdfd;
+      padding: 40px 20px;
+    }
+    .faq h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .faq-item {
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    .faq-item h3 {
+      font-size: 1.2rem;
+      color: #000;
+      margin-bottom: 8px;
+    }
+    .faq-item p {
+      margin-left: 15px;
+    }
+    .testimonials {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 60px 20px;
+    }
+    .testimonial {
+      width: 45%;
+      margin-bottom: 30px;
+      font-size: 1.1rem;
+    }
+    .testimonial img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 768px) {
+      .hero, .auction-process, .testimonials {
+        flex-direction: column;
+      }
+      .testimonial, .box {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+   {% include '_header.html' %}
+  <!-- Hero Section -->
+  <div class="hero section">
+    <div class="hero-text">
+      <h1>Sell your luxury property in 60 days</h1>
+      <p>Get market value for your luxury property through auction.</p>
+      <p>Send your property details to: <a href="mailto:luxury@bidhub.com">luxury@bidhub.com</a></p>
+    </div>
+    <div class="hero-img">
+      <img src="{{ url_for('static', filename='image/seller/topseller.jpg') }}" alt="Luxury Property" />
+    </div>
+  </div>
+
+  <!-- Statement Section -->
+  <div class="center-text section">
+    <h2>It’s not <em>if</em> you sell, but <em>when’s</em> the auction</h2>
+    <p>Auctions build interest and competition for real estate in a finite time period, just as they do for expensive artwork, wine, and cars.</p>
+  </div>
+
+  <!-- Benefits Section -->
+  <div class="three-boxes">
+    <div class="box">
+      <h3>Maximal return</h3>
+      <p>Auctions create urgency and competition, identifying market value for luxury properties.</p>
+    </div>
+    <div class="box">
+      <h3>Buyer pays all fees</h3>
+      <p>The buyer pays 100% of our Buyer's Premium.</p>
+    </div>
+    <div class="box">
+      <h3>International buyers</h3>
+      <p>We confidently reach the right buyer for your property via a curated global database.</p>
+    </div>
+  </div>
+
+  <!-- Auction Process -->
+  <div class="auction-process">
+    <div class="auction-text">
+      <h2>How our auction process works</h2>
+      <p>Auctions may take place via our online marketplace or in person. Live auctions are hosted globally in top-tier locations like New York, London, Hong Kong, and Dubai.</p>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="faq section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>Why should I choose to auction instead of sell traditionally?</h3>
+      <p>Traditional sales can be unpredictable and time-consuming. Auctions create urgency and attract motivated buyers, helping you sell faster and often at market or above-market prices.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Are auctions only for distressed properties?</h3>
+      <p>Not at all. In fact, we specialize in premium and luxury real estate. Our sellers are often individuals who want a quick, competitive sale without compromising value.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Where does the auction take place?</h3>
+      <p>Auctions are held online through our secure platform or live at prestigious locations around the world — including New York, London, Dubai, and Hong Kong.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How does the process work?</h3>
+      <p>You submit your property, we review and list it, and then promote it to our international network of qualified buyers. The auction runs for a limited period, typically 30 days, and the highest qualified bid wins.</p>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="testimonials section">
+    <div class="testimonial">
+      <img src="{{ url_for('static', filename='image/seller/3rdseller.jpg') }}" alt="Testimonial 1" />
+      <p><strong>“Their reach to the most elite buyers across the globe is unsurpassed.”</strong><br>— Robert Pereira, Seller of 935 Hillsboro Mile, FL</p>
+    </div>
+    <div class="testimonial">
+      <img src="{{ url_for('static', filename='image/seller/4thseller.jpg') }}" alt="Testimonial 2" />
+      <p><strong>“Our only regret is not hiring Bidhub sooner.”</strong><br>— Bruce James, Seller of 26 Calaneva Drive, Lake Tahoe, NV</p>
+    </div>
+  </div>
+
+</body>
+</html>

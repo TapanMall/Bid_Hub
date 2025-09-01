@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BidHub – For Agents</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: #fff;
+      color: #222;
+    }
+
+    h1, h2 {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero p {
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    .email-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #c5a46d;
+      text-decoration: none;
+    }
+
+    .agent-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .tool-section {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 10%;
+      gap: 20px;
+    }
+
+    .tool-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .tool-image img {
+      width: 250px;
+      border-radius: 8px;
+    }
+
+    .why-auction {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 10%;
+      gap: 20px;
+    }
+
+    .why-image {
+      flex: 1;
+      position: relative;
+      min-width: 300px;
+    }
+
+    .why-image img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .why-text {
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .features {
+      display: flex;
+      justify-content: space-around;
+      padding: 40px 5%;
+      background: #f8f8f8;
+      flex-wrap: wrap;
+    }
+
+    .feature-box {
+      max-width: 300px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .testimonials {
+      padding: 60px 5%;
+      background: #fff;
+    }
+
+    .testimonial-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: space-between;
+    }
+
+    .testimonial {
+      flex: 1;
+      min-width: 250px;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .testimonial img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .auction-scene img {
+      width: 100%;
+      display: block;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+    {% include '_header.html' %}
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Where agents<br>choose to auction</h1>
+    <p>
+      Sell with certainty and earn a commission in 60 days. Concierge Auctions is<br>
+      the only real estate auction company to partner with a listing agent on every sale.
+    </p>
+    <a href="mailto:submit@propertyhub.com" class="email-link">📧 submit@propertyhub.com</a>
+  </section>
+
+  <!-- AGENT IMAGE -->
+  <section class="agent-image">
+    <img src="{{ url_for('static', filename='image/agent/1stagent.jpg') }}" alt="Agent Image">
+  </section>
+
+  <!-- TOOL SECTION -->
+  <section class="tool-section">
+    <div class="tool-text">
+      <h2>We’re the auction<br>tool for luxury property agents</h2>
+      <p>
+        Auctions build interest and competition for real estate in a limited time period,<br>
+        just as they do for expensive art, cars, yachts, and antiques.
+      </p>
+    </div>
+    <div class="tool-image">
+      <img src="{{ url_for('static', filename='image/agent/2ndagent.jpg') }}" alt="Luxury Property">
+    </div>
+  </section>
+
+  <!-- WHY AUCTION -->
+  <section class="why-auction">
+    <div class="why-image">
+      <img src="{{ url_for('static', filename='image/agent/7thagent.jpg') }}" alt="Interior Room">
+    </div>
+    <div class="why-text">
+      <h2>Why agents choose<br>to auction</h2>
+      <a href="mailto:join@propertyhub.com" class="email-link">📧 join@propertyhub.com</a>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features">
+    <div class="feature-box">
+      <h3>Keep your listings</h3>
+      <p>Expand your chances of a successful sale. Offer a 60-day sales option to your traditional listing approach.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Earn more commissions</h3>
+      <p>By sharing our auctions with your database, you could earn a handsome referral fee.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Expand your network</h3>
+      <p>Join our agent community to connect with colleagues, represent clients, and earn referrals.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS SECTION -->
+  <section class="testimonials">
+    <h2>Trusted by top agents</h2>
+    <div class="testimonial-container">
+      <div class="testimonial">
+        <img src="{{ url_for('static', filename='image/agent/4thagent.jpg') }}" alt="Agent 1">
+        <p>“We have been continually impressed with their performance and ability in converting lookers into buyers.”</p>
+        <p>— Frank Aazami, Sotheby’s, Arizona</p>
+      </div>
+      <div class="testimonial">
+        <img src="{{ url_for('static', filename='image/agent/5thagent.jpg') }}" alt="Agent 2">
+        <p>“We received heightened exposure on the property, which led to great interest among bidders and ultimately a new owner.”</p>
+        <p>— Kristen Routh-Silberman, Nevada</p>
+      </div>
+      <div class="testimonial">
+        <img src="{{ url_for('static', filename='image/agent/6thagent.jpg') }}" alt="Agent 3">
+        <p>“Not only do they have the industry’s leading database, but the level of their marketing is incomparable.”</p>
+        <p>— Seth O’Byrne, San Diego, CA</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUCTION SCENE -->
+  <section class="auction-scene">
+    <img src="{{ url_for('static', filename='image/agent/3rdagent.jpg') }}" alt="Auction Scene">
+  </section>
+
+</body>
+</html>

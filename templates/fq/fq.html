@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Frequently Asked Questions - BidHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 50px 20px 30px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    header h1 {
+      font-size: 36px;
+      font-weight: 600;
+      color: #222;
+    }
+
+    .top-image {
+      width: 100%;
+      max-height: 400px;
+      overflow: hidden;
+    }
+
+    .top-image img {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    .faq-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .faq-item {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 25px 30px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .faq-item h3 {
+      color: #1a1a1a;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .faq-item p {
+      font-size: 17px;
+      color: #555;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      .faq-item {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+    {% include '_header.html' %}
+  <header>
+    <h1>Frequently Asked Questions</h1>
+  </header>
+
+  <!-- Image section below header -->
+    <div class="top-image">
+      <!-- Replace the src with your own image URL or file path -->
+      <img src="{{ url_for('static', filename='image/faq/faq.jpg') }}" alt="FAQ Banner">
+    </div>
+
+  <div class="faq-container">
+
+    <div class="faq-item">
+      <h3>What is BidHub and how does it work?</h3>
+      <p>BidHub is an online bidding platform where users can participate in property auctions and win premium listings through competitive bidding.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Do I need to create an account to place a bid?</h3>
+      <p>Yes, a verified account is required to ensure security and transparency in all bidding processes.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is there any registration fee?</h3>
+      <p>No, registration is completely free. However, some auctions may require a refundable deposit to participate.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How can I place a bid?</h3>
+      <p>Once you're logged in, you can visit any active auction and click the "Place Bid" button after entering your desired amount.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I cancel a bid after placing it?</h3>
+      <p>No, once a bid is placed, it cannot be canceled. Please confirm your bid amount carefully before submitting.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How do I know if I’ve won an auction?</h3>
+      <p>If your bid is the highest when the auction timer ends, you will receive a notification and a confirmation email.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What happens if two people place the same bid?</h3>
+      <p>The first user who placed the bid gets the advantage in case of identical bid amounts.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Are there any hidden charges?</h3>
+      <p>There are no hidden fees. All costs including taxes, platform charges, or service fees are clearly displayed before you confirm a bid.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is there a bidding limit?</h3>
+      <p>You can set your own maximum bid per auction, but some auctions may have minimum increments or reserve prices set by the seller.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What payment methods do you accept?</h3>
+      <p>We accept UPI, credit/debit cards, net banking, and wallets. Payments are securely processed via Razorpay.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How can I withdraw from an auction?</h3>
+      <p>You can choose to stop bidding anytime before the auction ends, but previous bids will still be valid and cannot be retracted.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Is my personal information safe?</h3>
+      <p>Yes, BidHub follows industry-grade security standards and encryption protocols to protect your data.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What is a reserve price?</h3>
+      <p>A reserve price is the minimum price set by the seller that must be met for the item to be sold. If not met, the item remains unsold.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I see the bidding history?</h3>
+      <p>Yes, each auction page displays the most recent bids and usernames (anonymized) in real-time.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How can I contact support if I have an issue?</h3>
+      <p>You can reach our support team via email at support@bidhub.com or call +91-9876543210 between 9:00 AM and 6:00 PM (Mon–Sat).</p>
+    </div>
+
+  </div>
+
+</body>
+</html>

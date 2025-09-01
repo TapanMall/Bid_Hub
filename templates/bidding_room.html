@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bidding Room - BIDHUB.COM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js" crossorigin="anonymous"></script>
+  <style>
+    body {
+      background-color: #f0f2f5;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .bidding-container {
+      max-width: 650px;
+      margin: 40px auto;
+      padding: 40px 30px;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .bidding-container h2 {
+      font-size: 26px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .timer {
+      font-size: 22px;
+      font-weight: 600;
+      color: #dc3545;
+      margin-bottom: 20px;
+    }
+    .current-bid {
+      font-size: 24px;
+      font-weight: bold;
+      color: #198754;
+      margin-bottom: 10px;
+    }
+    .highest-bidder {
+      font-size: 18px;
+      color: #6c757d;
+      margin-bottom: 25px;
+    }
+    .bid-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .bid-controls input {
+      width: 140px;
+      padding: 8px;
+      font-size: 18px;
+      text-align: center;
+      border: 2px solid #ced4da;
+      border-radius: 6px;
+    }
+    .bid-controls button {
+      font-size: 18px;
+      padding: 10px 16px;
+    }
+    .btn-primary {
+      padding: 10px 30px;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .message {
+      margin-top: 20px;
+      font-weight: 600;
+      color: #dc3545;
+    }
+  </style>
+</head>
+<body>
+  <div class="bidding-container">
+    <h2>Bidding Room for "{{ property.title }}"</h2>
+    {% if images %}
+      {% set img = images[0] %}
+      <img src="{{ url_for('static', filename='image/PROPERTY/' + img) }}" alt="Property Image" style="max-width: 100%; height: auto; margin-bottom: 20px; border-radius: 8px;" />
+    {% else %}
+      <p>No image available.</p>
+    {% endif %}
+    <div class="timer" id="timer">Time Left: 05:00</div>
+    <div class="current-bid" id="currentBid">Current Highest Bid: ₹{{ current_highest_bid }}</div>
+    <div class="highest-bidder" id="highestBidder">Highest Bidder: {{ highest_bidder }}</div>
+
+    <div class="bid-controls">
+      <button id="decrementBid" class="btn btn-outline-secondary">- ₹1000</button>
+      <input type="number" id="bidAmount" value="{{ current_highest_bid + 1000 }}" min="{{ current_highest_bid + 1000 }}" readonly />
+      <button id="incrementBid" class="btn btn-outline-secondary">+ ₹1000</button>
+    </div>
+
+    <button id="submitBid" class="btn btn-primary">Submit Bid</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const socket = io('/bidding_room');
+    const propertyId = {{ property.id }};
+    const minIncrement = 1000;
+    let timeLeft = 300; // seconds
+
+    const timerEl = document.getElementById('timer');
+    const currentBidEl = document.getElementById('currentBid');
+    const highestBidderEl = document.getElementById('highestBidder');
+    const bidAmountInput = document.getElementById('bidAmount');
+    const incrementBtn = document.getElementById('incrementBid');
+    const decrementBtn = document.getElementById('decrementBid');
+    const submitBidBtn = document.getElementById('submitBid');
+    const messageEl = document.getElementById('message');
+
+    function updateTimer() {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerEl.textContent = `Time Left: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        messageEl.textContent = "Auction ended.";
+        submitBidBtn.disabled = true;
+        incrementBtn.disabled = true;
+        decrementBtn.disabled = true;
+      }
+      timeLeft--;
+    }
+
+    function startTimer(seconds) {
+      timeLeft = seconds;
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    incrementBtn.addEventListener('click', () => {
+      let currentVal = parseInt(bidAmountInput.value);
+      bidAmountInput.value = currentVal + minIncrement;
+    });
+
+    decrementBtn.addEventListener('click', () => {
+      let currentVal = parseInt(bidAmountInput.value);
+      const minValue = {{ current_highest_bid + 1000 }};
+      if (currentVal - minIncrement >= minValue) {
+        bidAmountInput.value = currentVal - minIncrement;
+      }
+    });
+
+    submitBidBtn.addEventListener('click', () => {
+      const bidAmount = parseInt(bidAmountInput.value);
+      socket.emit('place_bid', { property_id: propertyId, bid_amount: bidAmount });
+    });
+
+    socket.on('connect', () => {
+      socket.emit('join_room', { property_id: propertyId });
+    });
+
+    socket.on('bid_accepted', (data) => {
+      currentBidEl.textContent = `Current Highest Bid: ₹${data.current_highest_bid}`;
+      highestBidderEl.textContent = `Highest Bidder: ${data.highest_bidder}`;
+      bidAmountInput.value = data.current_highest_bid + minIncrement;
+      messageEl.textContent = '';
+    });
+
+    socket.on('bid_rejected', (data) => {
+      messageEl.textContent = data.message;
+    });
+
+    socket.on('auction_ended', (data) => {
+      messageEl.textContent = `Auction ended. Winner: ${data.winner}`;
+      submitBidBtn.disabled = true;
+      incrementBtn.disabled = true;
+      decrementBtn.disabled = true;
+      clearInterval(timerInterval);
+      timerEl.textContent = "Time Left: 00:00";
+    });
+
+    socket.on('timer_update', (data) => {
+      timeLeft = data.time_left;
+      updateTimer();
+    });
+
+    // Start timer with remaining time from server
+    startTimer({{ remaining_time|int }});
+  </script>
+</body>
+</html>

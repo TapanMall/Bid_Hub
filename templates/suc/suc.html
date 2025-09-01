@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Successful Properties Sold - BidHub</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f5f5;
+    }
+    header {
+      background-color: #1f2937;
+      color: white;
+      padding: 20px 40px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    .container {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .property {
+      background-color: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      align-items: center;
+    }
+    .property img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+    .property-info {
+      flex: 1;
+    }
+    .property-info h2 {
+      margin: 0;
+      color: #111827;
+    }
+    .property-info p {
+      margin: 5px 0;
+      color: #374151;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #1f2937;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+    {% include '_header.html' %}
+<header>
+  <h1>Successful Property Sales on BidHub</h1>
+  <p>Your trusted platform for premium property auctions</p>
+</header>
+
+<div class="container">
+
+  <div class="property">
+    <img src="{{ url_for('static', filename='image/suc/1stsuc.jpg') }}" alt="Luxury Villa Dubai">
+    <div class="property-info">
+      <h2>Luxury Villa in Dubai, UAE</h2>
+      <p><strong>Sold Price:</strong> $4.5 Million</p>
+      <p><strong>Sold To:</strong> Anonymous Bidder from Germany</p>
+      <p><strong>Sold In:</strong> 21 Days</p>
+      <p>This ultra-modern villa was auctioned and sold to an international buyer, making it one of our fastest high-ticket closings.</p>
+    </div>
+  </div>
+
+  <div class="property">
+    <img src="{{ url_for('static', filename='image/suc/2ndsuc.jpg') }}" alt="Beachfront Goa Property">
+    <div class="property-info">
+      <h2>Beachfront Mansion in Goa, India</h2>
+      <p><strong>Sold Price:</strong> ₹18.2 Crores</p>
+      <p><strong>Sold To:</strong> Indian Entrepreneur</p>
+      <p><strong>Sold In:</strong> 14 Days</p>
+      <p>This property had over 12 active bidders, creating one of our most exciting auction moments.</p>
+    </div>
+  </div>
+
+  <div class="property">
+    <img src="{{ url_for('static', filename='image/suc/3rdsuc.jpg') }}" alt="New York Penthouse">
+    <div class="property-info">
+      <h2>Penthouse Apartment in Manhattan, NYC</h2>
+      <p><strong>Sold Price:</strong> $3.2 Million</p>
+      <p><strong>Sold To:</strong> Tech Investor</p>
+      <p><strong>Sold In:</strong> 17 Days</p>
+      <p>This premium penthouse attracted international bids and sold above market price through BidHub.</p>
+    </div>
+  </div>
+
+  <div class="property">
+    <img src="{{ url_for('static', filename='image/suc/4thsuc.jpg') }}" alt="Farmhouse Punjab">
+    <div class="property-info">
+      <h2>Farmhouse in Punjab, India</h2>
+      <p><strong>Sold Price:</strong> ₹4.6 Crores</p>
+      <p><strong>Sold To:</strong> NRI Family</p>
+      <p><strong>Sold In:</strong> 10 Days</p>
+      <p>A scenic countryside retreat bought by an overseas Indian family for their retirement plans.</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

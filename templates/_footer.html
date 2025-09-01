@@ -1,0 +1,55 @@
+<head>
+
+</head>
+
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="address">
+            <p>Penthouse Level, One Horizon Center<br>Golf Course Road, DLF Phase V<br>Gurugram, Haryana 122002, India<br>+91 98200 11223</p>
+        </div>
+
+        <div class="footer-columns">
+            <div class="column">
+                <h4>AUCTIONS</h4>
+                <ul>
+                    <li><a href="{{ url_for('auctions') }}">All auctions</a></li>
+                    <li><a href="{{ url_for('auctions') }}">Live auctions</a></li>
+                    <li><a href="{{ url_for('sellers') }}">Sell with us</a></li>
+                    <li><a href="{{ url_for('agent') }}">Join as an agent</a></li>
+                </ul>
+            </div>
+            <div class="column">
+                <h4>DISCOVER</h4>
+                <ul>
+                    <li><a href="{{ url_for('blog') }}">Blog</a></li>
+                </ul>
+            </div>
+            <div class="column">
+                <h4>RESOURCES</h4>
+                <ul>
+                    <li><a href="{{ url_for('methodology') }}">Methodology</a></li>
+                    <li><a href="{{ url_for('auctionpage') }}">Auctions</a></li>
+                    <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+                    <li><a href="{{ url_for('agent') }}">Find An Agent</a></li>
+                </ul>
+            </div>
+            <div class="column">
+                <h4>ABOUT US</h4>
+                <ul>
+                    <li><a href="{{ url_for('about') }}">About Us</a></li>
+                    <li><a href="{{ url_for('terms') }}">Team</a></li>
+                    <li><a href="{{ url_for('career') }}">Career</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+            <div class="column legal">
+                <h4>LEGAL</h4>
+                <ul>
+                    <li><a href="{{ url_for('termsofservice') }}">Terms of Service</a></li>
+                    <li><a href="{{ url_for('copyrightpolicy') }}">Copyright Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>

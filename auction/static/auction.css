@@ -1,0 +1,58 @@
+.auction-container {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+.property-info img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.auction-info p {
+  font-size: 18px;
+  margin: 10px 0;
+}
+
+.bid-form {
+  margin-top: 20px;
+}
+
+#bid-amount {
+  width: 60%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+
+#place-bid-btn {
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #d4af37, #b8952a);
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.6);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+#place-bid-btn:hover {
+  background: linear-gradient(90deg, #b8952a, #a07e1f);
+  box-shadow: 0 6px 18px rgba(160, 126, 31, 0.8);
+}
+
+#bid-message {
+  margin-top: 15px;
+  font-size: 14px;
+  color: red;
+}

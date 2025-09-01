@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIDHUB.COM</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="video-container">
+      <video autoplay loop muted id="bg-video">
+          <source src="{{ url_for('static', filename='Video/first.mp4') }}" type="video/mp4">
+          Your browser does not support the video tag.
+      </video>
+  
+      <!-- Top menu -->
+      {% include '_header.html' %}
+  
+      <div class="container">
+        <div class="top-mid">
+          <h1>Buy and sell luxury property through auction</h1>
+          <p>Our time-tested process eliminates uncertainty and 
+      delivers a desirable outcome for buyers, sellers, and 
+      agents.</p>
+<button class="see-auctions" onclick="location.href='{{ url_for('auctions') }}'">SEE AUCTIONS</button>
+        </div>
+      </div>
+      
+    </div>
+    <section class="partner-logos">
+      <h2>A go-to brand, we are top of mind for many of the best agents and brokers</h2>
+      <div class="logos">
+        <img src="{{ url_for('static', filename='image/LOGO/Luxuray.png') }}" alt="Luxury Real Estate">
+        <img src="{{ url_for('static', filename='Image/LOGO/century21.png') }}" alt="Century 21">
+        <img src="{{ url_for('static', filename='Image/LOGO/logo-sotheby-s_international_realty.png') }}" alt="Sotheby's">
+        <img src="{{ url_for('static', filename='Image/LOGO/logo-engel_volkers.png') }}" alt="Engel & Völkers">
+        <img src="{{ url_for('static', filename='Image/LOGO/logo-era.png') }}" alt="ERA Real Estate">
+        <img src="{{ url_for('static', filename='Image/LOGO/logo-douglas_elliman,png.webp') }}" alt="Douglas Elliman">
+      </div>
+    </section>
+  
+    <div class="header-row">
+      <div class="header-title"><pre>We select the 
+  finest luxury real estate</pre></div>
+      <a class="see-all-button" href="#">SEE ALL UPCOMING AUCTIONS</a>
+    </div>
+  
+    <div class="card-container">
+      <!-- JavaScript will insert the cards here -->
+    </div>
+  
+    <section class="hero">
+      <div class="left-side">
+        <div class="hero-text">
+          <h1>Discover our finest luxury properties</h1>
+          <p>We curate a collection of properties.</p>
+        </div>
+        <div class="property-card waterfront">
+          <img src="{{ url_for('static', filename='image/History/Waterfront.png') }}" alt="Waterfront Property" />
+        <div class="property-details">
+          <h2>Waterfront</h2>
+          <p>There’s more to a property by the water than meets the eye, you can feel it in the air.</p>
+          <a href="{{ url_for('auctions') }}" class="btn">DISCOVER →</a>
+        </div>
+      </div>
+    </div>
+    
+      <div class="right-side">
+        <div class="property-card marquee">
+          <img src="{{ url_for('static', filename='image/History/Marquee.png') }}" alt="Marquee Property" />
+        <div class="property-details">
+          <h2>Marquee</h2>
+          <p>One of a kind properties selected by our team.</p>
+          <a href="{{ url_for('auctions') }}" class="btn">DISCOVER →</a>
+        </div>
+      </div>
+    
+        <div class="property-card land">
+          <img src="{{ url_for('static', filename='image/History/Land_and_ranch.png') }}" alt="Land and Ranch Property" />
+        <div class="property-details">
+          <h2>Land and ranch</h2>
+          <p>A truly private setting with a sense of security – it’s yours.</p>
+          <a href="{{ url_for('auctions') }}" class="btn">DISCOVER →</a>
+        </div>
+      </div>
+    </div>
+    </section>
+    
+    <div class="auction-details">
+      <h1>Learn more about our auctions</h1>
+      <p>The world's finest art, cars, yachts, and antiques are sold at auction, so, too, is luxury real estate. We have perfected the art of auctioning real estate.</p>
+      <!--<a href="howitworks/howitworks.html" class="btn">HOW IT WORKS</a>-->
+    </div>
+    
+    <section class="trust">
+      <div class="left-side">
+        <div class="property-seller">
+          <img src="{{ url_for('static', filename='image/History/seller.png') }}" alt="Seller" />
+        </div>
+        
+        <div class="trust-text">
+          <h1>Agents</h1>
+          <p>Auctions offer agents another tool to sell luxury real estate in 60 days or less and earn a full commission.</p>
+          <!--<a href="agents/agents.html" class="btn">Learn More</a>-->
+        </div>
+  
+      </div>
+    
+      <div class="right-side">
+        
+        <div class="trust-text">
+          <h1>Sellers</h1>
+          <p>In luxury real estate, finding one buyer let alone several can be challenging. Auctions drive competition towards what the market will pay.</p>
+          <a href="{{ url_for('sellers') }}" class="btn">Learn More</a>
+        </div>
+    
+        <div class="property-card land">
+          <img src="{{ url_for('static', filename='image/History/agent.png') }}" alt="agent" />
+        </div>
+      </div>
+    </section>
+  
+    {% include '_footer.html' %}
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+  

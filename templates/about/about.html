@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIDHUB.com/company</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+</head>
+<body>
+    {% include '_header.html' %}
+
+    <img src="{{ url_for('static', filename='image/about/top.png') }}" alt="About Us" class="about-image">
+
+    <h2 class="about-title">About Us</h2>
+
+  <div class="container">
+    <div class="section">
+      <h2>The Global Leader in Luxury Property Auctions</h2>
+      <p>BidHub is a leading international marketplace for luxury real estate auctions. Managed by its original founders, BidHub blends deep auction expertise with modern innovation and access to a powerful global network of high-net-worth buyers and elite real estate professionals.</p>
+      <p>Our presence spans 38+ countries and 46 U.S. states—delivering exceptional outcomes across a broad portfolio of high-end properties.</p>
+    </div>
+
+    <div class="section">
+      <h2>For Buyers</h2>
+      <p>We hand-pick only the most desirable luxury properties and partner with motivated sellers. BidHub’s open bidding platform ensures a seamless, global experience—giving buyers access to premier listings with full transparency and convenience, from anywhere in the world.</p>
+      <div class="section-button">
+        <a href="../auctionupcoming/auctionupcoming.html" class="btn">AUCTIONS</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>For Sellers</h2>
+      <p>Luxury homes often sit on the market for months or even years. BidHub changes that. Our platform delivers global reach, speed, and serious buyers—bringing certainty and results that traditional listings can’t match.</p>
+      <div class="section-button">
+        <a href="../sellers/sellers.html" class="btn">SELLERS</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>For Agents</h2>
+      <p>BidHub is your premium partner for high-value listings. Our approach complements traditional brokerage with added exposure, competitive bidding, and faster closings—making us the ideal tool for agents in the luxury market.</p>
+      <div class="section-button">
+        <a href="../agent/agent.html" class="btn">AGENTS</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Recognition & Network</h2>
+      <p>BidHub has earned recognition from top industry voices including USA Today, Inman News, and the Financial Times. We proudly serve as preferred auction providers for elite broker networks like Sotheby’s International Realty, Forbes Global Properties, Engel & Völkers, and more.</p>
+    </div>
+  </div>
+    {% include '_footer.html' %}
+</body>
+</html>
